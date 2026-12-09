@@ -13,7 +13,7 @@ public class DBConnection {
             throw new SQLException("Error loading the database driver.", e);
         }
         return DriverManager.getConnection(
-                env("DB_URL", "jdbc:postgresql://localhost:5433/howtojdbc"),
+                env("DB_URL", "jdbc:postgresql://localhost:5432/howtojdbc"),
                 env("DB_USER", "postgres"),
                 env("DB_PASSWORD", "123456"));
     }
