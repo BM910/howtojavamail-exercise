@@ -1,6 +1,6 @@
 package controller;
 
-import data.UserDAO;
+import data.SQLGatewayDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,7 +12,7 @@ import java.sql.SQLException;
 
 public class SQLGatewayServlet extends HttpServlet {
 
-    private final UserDAO userDAO = new UserDAO();
+    private final SQLGatewayDAO SQLGatewayDAO = new SQLGatewayDAO();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -22,7 +22,7 @@ public class SQLGatewayServlet extends HttpServlet {
         String sqlResult = "";
 
         try {
-            sqlResult = userDAO.executeSql(sqlStatement);
+            sqlResult = SQLGatewayDAO.executeSql(sqlStatement);
         } catch (SQLException e) {
             sqlResult = "<p>Error executing the SQL statement: <br>"
                     + e.getMessage() + "</p>";

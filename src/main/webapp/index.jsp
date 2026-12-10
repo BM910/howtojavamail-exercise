@@ -15,7 +15,7 @@
 
         <section>
             <c:if test="${sqlStatement == null}">
-                <c:set var="sqlStatement" value="SELECT * FROM Users"/>
+                <c:set var="sqlStatement" value="SELECT * FROM users"/>
             </c:if>
         </section>
 
