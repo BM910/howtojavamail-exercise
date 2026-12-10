@@ -22,7 +22,12 @@
         <section>
             <form action="sqlGateway" method="post">
                 <textarea name="sqlStatement" cols="80" rows="10">${sqlStatement}</textarea><br>
+                <input type="hidden" name="action" value="execute">
                 <input type="submit" value="Execute">
+            </form><br>
+
+            <form action="emailList" method="get">
+                <input type="submit" value="Register">
             </form>
         </section>
 

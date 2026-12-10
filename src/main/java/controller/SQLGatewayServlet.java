@@ -18,21 +18,33 @@ public class SQLGatewayServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
-        String sqlStatement = request.getParameter("sqlStatement");
-        String sqlResult = "";
+        String action = request.getParameter("action");
+        String url = null;
 
-        try {
-            sqlResult = SQLGatewayDAO.executeSql(sqlStatement);
-        } catch (SQLException e) {
-            sqlResult = "<p>Error executing the SQL statement: <br>"
-                    + e.getMessage() + "</p>";
+        if (action == null) {
+            action = "check";
+            url = "/sql.jsp";
         }
 
-        HttpSession session = request.getSession();
-        session.setAttribute("sqlResult", sqlResult);
-        session.setAttribute("sqlStatement", sqlStatement);
+        if (action.equals("execute")) {
+            String sqlStatement = request.getParameter("sqlStatement");
+            String sqlResult = "";
 
-        String url = "/index.jsp";
+            try {
+                sqlResult = SQLGatewayDAO.executeSql(sqlStatement);
+            } catch (SQLException e) {
+                sqlResult = "<p>Error executing the SQL statement: <br>"
+                        + e.getMessage() + "</p>";
+            }
+
+            HttpSession session = request.getSession();
+            session.setAttribute("sqlResult", sqlResult);
+            session.setAttribute("sqlStatement", sqlStatement);
+
+            url = "/sql.jsp";
+            getServletContext().getRequestDispatcher(url).forward(request, response);
+        }
+
         getServletContext().getRequestDispatcher(url).forward(request, response);
     }
 }
