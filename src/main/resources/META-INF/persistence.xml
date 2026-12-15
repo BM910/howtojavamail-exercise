@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+    xmlns="https://jakarta.ee/xml/ns/persistence"
+    xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                        https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+    <persistence-unit name="emailListPU"
+                      transaction-type="RESOURCE_LOCAL">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+        <properties>
+            <!-- PostgreSQL connection -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:postgresql://dpg-dccml0mtlv9c73dk3370-a.singapore-postgres.render.com:5432/howtojdbc"/>
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.user"
+                      value="howtojdbc_user"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value="0l1iMejVxUwP4178CQK5xsgrQ1VDTL5P"/>
+            <!-- Database schema generation -->
+            <property name="jakarta.persistence.schema-generation.database.action"
+                      value="create"/>
+        </properties>
+    </persistence-unit>
+</persistence>

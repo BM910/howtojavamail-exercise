@@ -1,9 +1,14 @@
 package business;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="Users")
 public class User {
+    @Id
+    private String email;
     private String firstName;
     private String lastName;
-    private String email;
 
     public User () {
         email = null;

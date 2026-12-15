@@ -1,53 +1,45 @@
 package data;
 
-import java.sql.*;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class DBUtil {
+    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("emailListPU");
 
-    public static Connection getConnection() throws SQLException {
-        try {
-            Class.forName("org.postgresql.Driver");
-        } catch (ClassNotFoundException e) {
-            throw new SQLException("Error loading the database driver.", e);
-        }
-        return DriverManager.getConnection(
-                env("DB_URL", "jdbc:postgresql://localhost:5432/howtojdbc"),
-                env("DB_USER", "postgres"),
-                env("DB_PASSWORD", "123456"));
+    public static EntityManagerFactory getEmFactory() {
+        return emf;
     }
-
+    
     private static String env(String name, String defaultValue) {
         String value = System.getenv(name);
         return value != null ? value : defaultValue;
     }
 
-    public static void closeStatement(Statement s) {
-        try {
-            if (s != null) {
-                s.close();
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-    }
-    
-    public static void closePreparedStatement(Statement ps) {
-        try {
-            if (ps != null) {
-                ps.close();
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-    }
+    static {
+        Map<String, Object> properties = new HashMap<>();
 
-    public static void closeResultSet(ResultSet rs) {
-        try {
-            if (rs != null) {
-                rs.close();
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
+        // Truyền thông tin kết nối vào JPA
+        properties.put(
+            "jakarta.persistence.jdbc.url",
+            env("DB_URL", "jdbc:postgresql://localhost:5432/howtojdbc")
+        );
+
+        properties.put(
+            "jakarta.persistence.jdbc.user",
+            env("DB_USER", "postgres")
+        );
+
+        properties.put(
+            "jakarta.persistence.jdbc.password",
+            env("DB_PASSWORD", "123456")
+        );
+
+        properties.put(
+            "jakarta.persistence.jdbc.driver",
+            "org.postgresql.Driver"
+        );
     }
 }

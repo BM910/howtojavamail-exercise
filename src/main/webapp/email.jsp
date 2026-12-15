@@ -29,10 +29,6 @@
                 
             <input type="submit" value="Join Now" class="margin_left">
         </form><br>
-
-        <form action="sqlGateway" method="post">
-            <input type="submit" value="Check database">
-        </form>
     </section>
 </body>
 </html>

@@ -13,7 +13,7 @@ public class EmailListServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
-        String url = "/email.html";
+        String url = "/email.jsp";
         
         // get current action
         String action = request.getParameter("action");
@@ -26,30 +26,44 @@ public class EmailListServlet extends HttpServlet {
         } 
         else if (action.equals("add")) {
             String message = "";
-            // get parameters from the request
-            String firstName = request.getParameter("firstName");
-            String lastName = request.getParameter("lastName");
-            String email = request.getParameter("email");
 
-            // store data in User object
+            String email = trim(request.getParameter("email"));
+            String firstName = trim(request.getParameter("firstName"));
+            String lastName = trim(request.getParameter("lastName"));
+
             User user = new User(email, firstName, lastName);
-            // validate the parameters
-            if (UserDB.emailExists(user.getEmail())) {
-                message = "This email address already exists.<br>" +
-                          "Please enter another email address.";
+
+            if (email.isEmpty() || firstName.isEmpty() || lastName.isEmpty()) {
+                message = "All fields are required.";
                 url = "/email.jsp";
+            } else {
+                try {
+                    if (UserDB.emailExists(user.getEmail())) {
+                        message = "This email address already exists.<br>" +
+                                  "Please enter another email address.";
+                        url = "/email.jsp";
+                    } else {
+                    UserDB.insert(user);
+                    message = "";
+                    url = "/thanks.jsp";
+                    }
+                } catch (RuntimeException e) {
+                    message = "The database is unavailable. Please try again later.";
+                    url = "/email.jsp";
+                }
             }
-            else {
-                message = "";
-                url = "/thanks.jsp";
-                UserDB.insert(user);
-            }
+
             request.setAttribute("user", user);
             request.setAttribute("message", message);
         }
+        
         getServletContext()
                 .getRequestDispatcher(url)
                 .forward(request, response);
+    }
+
+    private String trim(String value) {
+        return value == null ? "" : value.trim();
     }
 
     @Override 
