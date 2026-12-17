@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class DBUtil {
 
-    private static final EntityManagerFactory emf = createEntityManagerFactory();
+    private static EntityManagerFactory emf;
 
     private static EntityManagerFactory createEntityManagerFactory() {
 
@@ -45,7 +45,11 @@ public class DBUtil {
         );
     }
 
-    public static EntityManagerFactory getEmFactory() {
+    // Khởi tạo khi cần: lỗi là RuntimeException và lần sau được thử lại
+    public static synchronized EntityManagerFactory getEmFactory() {
+        if (emf == null) {
+            emf = createEntityManagerFactory();
+        }
         return emf;
     }
 

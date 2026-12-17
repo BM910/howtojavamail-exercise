@@ -1,3 +1,5 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -17,14 +19,14 @@
             <input type="hidden" name="action" value="add">        
 
             <label class="pad_top">Email:</label>
-            <input type="email" name="email" value="${user.email}" 
+            <input type="email" name="email" value="${fn:escapeXml(user.email)}" 
                 required><br>
             <label class="pad_top">First Name:</label>
-            <input type="text" name="firstName" value="${user.firstName}" 
+            <input type="text" name="firstName" value="${fn:escapeXml(user.firstName)}" 
                 required><br>
 
             <label class="pad_top">Last Name:</label>
-            <input type="text" name="lastName" value="${user.lastName}"  
+            <input type="text" name="lastName" value="${fn:escapeXml(user.lastName)}"  
                 required><br>        
                 
             <input type="submit" value="Join Now" class="margin_left">

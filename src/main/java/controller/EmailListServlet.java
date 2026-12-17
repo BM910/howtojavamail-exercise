@@ -1,11 +1,13 @@
 package controller;
 
 import java.io.*;
+import jakarta.mail.MessagingException;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 
 import business.User;
 import data.UserDB;
+import util.*;
 
 public class EmailListServlet extends HttpServlet {
 
@@ -13,6 +15,7 @@ public class EmailListServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
         String url = "/email.jsp";
         
         // get current action
@@ -46,8 +49,31 @@ public class EmailListServlet extends HttpServlet {
                     UserDB.insert(user);
                     message = "";
                     url = "/thanks.jsp";
+
+                    // send email to user
+                    String to = email;
+                    String from = "email_list@example.com";
+                    String subject = "Welcome to our email list";
+                    String body = "Dear " + firstName + ",\n\n"
+                       + "Thanks for joining our email list. "
+                       + "We'll make sure to send "
+                       + "you announcements about new products "
+                       + "and promotions.\n"
+                       + "Have a great day and thanks again!\n\n"
+                       + "Kelly Slivkoff\n"
+                       + "Mike Murach & Associates";
+                    boolean isBodyHTML = false;
+                    try {
+                        MailUtilGmail.sendMail(to, from, subject, body, isBodyHTML);
+                    } catch (MessagingException e) {
+                        this.log("Unable to send email to " + to, e);
+                        request.setAttribute("errorMessage",
+                                "You have been added to the list, "
+                                + "but we could not send the welcome email.");
+                    }
                     }
                 } catch (RuntimeException e) {
+                    this.log("Database error", e);
                     message = "The database is unavailable. Please try again later.";
                     url = "/email.jsp";
                 }
@@ -55,6 +81,7 @@ public class EmailListServlet extends HttpServlet {
 
             request.setAttribute("user", user);
             request.setAttribute("message", message);
+
         }
         
         getServletContext()

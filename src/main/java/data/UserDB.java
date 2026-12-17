@@ -13,9 +13,11 @@ public class UserDB {
         try {
             em.persist(user);
             trans.commit();
-        } catch (Exception e) {
-            System.out.println(e);
-            trans.rollback();
+        } catch (RuntimeException e) {
+            if (trans.isActive()) {
+                trans.rollback();
+            }
+            throw e;
         } finally {
             em.close();
         }
@@ -28,9 +30,11 @@ public class UserDB {
         try {
             em.merge(user);
             trans.commit();
-        } catch (Exception e) {
-            System.out.println(e);
-            trans.rollback();
+        } catch (RuntimeException e) {
+            if (trans.isActive()) {
+                trans.rollback();
+            }
+            throw e;
         } finally {
             em.close();
         }
@@ -41,11 +45,13 @@ public class UserDB {
         EntityTransaction trans = em.getTransaction();
         trans.begin();
         try {
-            em.remove(user);
+            em.remove(em.merge(user));
             trans.commit();
-        } catch (Exception e) {
-            System.out.println(e);
-            trans.rollback();
+        } catch (RuntimeException e) {
+            if (trans.isActive()) {
+                trans.rollback();
+            }
+            throw e;
         } finally {
             em.close();
         }
