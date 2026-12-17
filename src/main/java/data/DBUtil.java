@@ -7,12 +7,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class DBUtil {
-    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("emailListPU");
-
-    public static EntityManagerFactory getEmFactory() {
-        return emf;
-    }
-    
     private static String env(String name, String defaultValue) {
         String value = System.getenv(name);
         return value != null ? value : defaultValue;
@@ -24,7 +18,7 @@ public class DBUtil {
         // Truyền thông tin kết nối vào JPA
         properties.put(
             "jakarta.persistence.jdbc.url",
-            env("DB_URL", "jdbc:postgresql://localhost:5432/howtojdbc")
+            env("DB_URL", "jdbc:postgresql://localhost:5432/howtojpa")
         );
 
         properties.put(
@@ -41,5 +35,11 @@ public class DBUtil {
             "jakarta.persistence.jdbc.driver",
             "org.postgresql.Driver"
         );
+    }
+
+    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("emailListPU");
+
+    public static EntityManagerFactory getEmFactory() {
+        return emf;
     }
 }

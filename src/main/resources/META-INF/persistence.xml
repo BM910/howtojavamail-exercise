@@ -11,13 +11,13 @@
         <properties>
             <!-- PostgreSQL connection -->
             <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:postgresql://dpg-dccml0mtlv9c73dk3370-a.singapore-postgres.render.com:5432/howtojdbc"/>
+                      value="jdbc:postgresql://localhost:5432/howtojpa"/>
             <property name="jakarta.persistence.jdbc.driver"
                       value="org.postgresql.Driver"/>
             <property name="jakarta.persistence.jdbc.user"
-                      value="howtojdbc_user"/>
+                      value="postgres"/>
             <property name="jakarta.persistence.jdbc.password"
-                      value="0l1iMejVxUwP4178CQK5xsgrQ1VDTL5P"/>
+                      value="123456"/>
             <!-- Database schema generation -->
             <property name="jakarta.persistence.schema-generation.database.action"
                       value="create"/>
